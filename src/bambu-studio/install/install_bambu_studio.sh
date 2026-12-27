@@ -31,14 +31,8 @@ else
     API=https://api.github.com/repos/bambulab/BambuStudio/releases/tags/$BAMBU_VERSION
 fi
 
-# GitHub Actions passes a token as a build secret to avoid the anonymous rate limit
-set +x
-AUTH=()
-if [ -s /run/secrets/github_token ]; then
-    AUTH=(-H "Authorization: Bearer $(cat /run/secrets/github_token)")
-fi
-curl -fsSL --retry 5 "${AUTH[@]}" "$API" -o /tmp/release.json
-set -x
+# Anonymous lookups are rate limited per IP, so wait and retry if refused
+curl -fsSL --retry 6 --retry-all-errors --retry-delay 20 "$API" -o /tmp/release.json
 
 # The file name changes between releases: ubu24, ubuntu24.04, ubuntu-24.04
 ASSET=$(jq -c '[.assets[] | select(.name | test("ubu(ntu)?[-_]?24.*\\.AppImage$"; "i"))][0] // empty' /tmp/release.json)

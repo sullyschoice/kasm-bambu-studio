@@ -105,9 +105,5 @@ jobs:
           platforms: linux/amd64
           build-args: |
             BASE_TAG=${{ matrix.base_tag }}
-          # Only used to look up the latest Bambu Studio release without hitting GitHub's
-          # anonymous rate limit; it is not stored in the image
-          secrets: |
-            github_token=${{ secrets.GITHUB_TOKEN }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
