@@ -17,7 +17,8 @@ WORKDIR $HOME
 ARG BAMBU_VERSION=latest
 
 COPY ./src/bambu-studio/install $INST_SCRIPTS/bambu-studio/
-RUN BAMBU_VERSION=${BAMBU_VERSION} bash $INST_SCRIPTS/bambu-studio/install_bambu_studio.sh && rm -rf $INST_SCRIPTS/bambu-studio/
+RUN BAMBU_VERSION=${BAMBU_VERSION} bash $INST_SCRIPTS/bambu-studio/install_bambu_studio.sh
+RUN bash $INST_SCRIPTS/bambu-studio/install_chrome.sh && rm -rf $INST_SCRIPTS/bambu-studio/
 
 COPY ./src/bambu-studio/scripts/custom_startup.sh $STARTUPDIR/custom_startup.sh
 RUN chmod +x $STARTUPDIR/custom_startup.sh

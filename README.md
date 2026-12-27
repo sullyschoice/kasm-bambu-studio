@@ -5,6 +5,8 @@ Load this image into Kasm Workspaces by adding the Sully's Choice Kasm Workspace
 
 Every build installs the latest stable release from the official Ubuntu 24.04 AppImage, extracted to `/opt/bambu-studio`.
 
+Google Chrome is included as the default browser, so signing in to a Bambu Lab account works from inside the workspace.
+
 A GPU is optional. Without one the 3D view uses software rendering, which is slower with large models.
 
 ## Tags
